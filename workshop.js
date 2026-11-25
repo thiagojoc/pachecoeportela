@@ -17,9 +17,13 @@
     var ddiInput = document.getElementById("f-ddi");
     if(whatsInput){
       whatsInput.addEventListener("input", function(){
-        this.value = maskPhone(this.value);
+        this.value = ddiInput.value === "55" ? maskPhone(this.value) : this.value.replace(/\D/g, "");
       });
     }
+
+    ddiInput.addEventListener("change", function(){
+      whatsInput.dispatchEvent(new Event("input"));
+    });
 
     form.addEventListener("submit", function(e){
       e.preventDefault();
@@ -28,7 +32,7 @@
       var nome = nomeInput.value.trim();
       var whatsDigits = whatsInput ? whatsInput.value.replace(/\D/g, "") : "";
       var ddiDigits = ddiInput ? ddiInput.value.replace(/\D/g, "") : "55";
-      // Numero brasileiro (o padrao) segue exatamente como antes, sem o
+      // Numero brasileiro segue exatamente como antes, sem o
       // codigo do pais no payload, pra nao mudar o que ja chega certo no
       // GHL e na planilha. So inclui o DDI quando alguem troca pra um
       // numero de fora, ai sim precisa vir explicito.
@@ -42,7 +46,9 @@
       document.getElementById("err-nome").classList.toggle("show", !nomeOk);
       if(!nomeOk) ok = false;
 
-      var whatsOk = ddiDigits === "55" ? whatsDigits.length >= 10 : whatsDigits.length >= 8;
+      var whatsOk = whatsDigits.length >= 8;
+      if(ddiDigits === "55") whatsOk = whatsDigits.length >= 10;
+      if(ddiDigits === "351") whatsOk = whatsDigits.length === 9;
       whatsInput.classList.toggle("err", !whatsOk);
       document.getElementById("err-whats").classList.toggle("show", !whatsOk);
       if(!whatsOk) ok = false;
@@ -56,15 +62,15 @@
       btn.disabled = true;
       btn.textContent = "Enviando...";
 
-      var categoriaTags = categorias.map(function(c){ return c === "gestante" ? "gestante" : "tem-filho-pequeno"; });
+      var categoriaTags = categorias.map(function(c){ return c.replace(/_/g, "-"); });
       var payload = {
         nome: nome,
         whatsapp: whats,
         categoria: categorias.join(","),
-        tags: ["anuncio", "workshop-auxilio-maternidade"].concat(categoriaTags),
-        origem: "LP Workshop Auxilio Maternidade",
-        workshop_data: "2026-07-29",
-        workshop_horario: "19:30"
+        tags: ["anuncio", "workshop-planejamento-previdenciario"].concat(categoriaTags),
+        origem: "LP Workshop Planejamento Previdenciário",
+        workshop_data: "2026-12-01",
+        workshop_horario: "19:00"
       };
 
       function goToThankYou(){
