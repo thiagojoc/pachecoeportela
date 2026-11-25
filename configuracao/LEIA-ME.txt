@@ -1,0 +1,13 @@
+Ativar a integração antes de subir o site
+
+1. Na planilha, abra Extensões > Apps Script em uma conta com permissão de edição.
+2. Adicione um arquivo de script e cole o conteúdo de registrar-inscricoes.gs.
+   Preserve scripts que já atendem outras campanhas. Se já houver um doPost no
+   projeto vinculado à planilha, crie um projeto separado em script.google.com.
+3. Em Implantar > Nova implantação, escolha App da Web. Execute como a conta
+   que está implantando e permita acesso a Qualquer pessoa para receber
+   inscrições de visitantes. Confirme que a política da conta permite isso.
+4. Copie a URL que termina em /exec para SHEET_URL no início de workshop.js.
+5. Suba apenas a pasta workshop e o arquivo workshop.js na raiz do GitHub.
+6. Faça uma inscrição de teste e confira a aba Leads Workshop Portugal 01-12.
+   Após a gravação, a confirmação exibe o botão para entrar no novo grupo.
