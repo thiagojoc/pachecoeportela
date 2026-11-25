@@ -1,6 +1,6 @@
 (function(){
   var WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/FmpUEamfD83qBSyayaq9/webhook-trigger/f59372c1-ba3a-4db8-8631-16eafec98d03";
-  var SHEET_URL = ""; // URL /exec da implantação do Google Apps Script.
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbzMA1ciT486HBIGRiTRm7Um-zPAo14ohantBNqHVkLLGJc87y4FK7Nn6z6ewqhPnPvxdQ/exec";
 
   function maskPhone(v){
     v = v.replace(/\D/g, "").slice(0, 11);
@@ -78,27 +78,26 @@
       var erroEnvio = document.getElementById("err-submit");
       erroEnvio.classList.remove("show");
       try {
-        if(!SHEET_URL) throw new Error("Planilha ainda não configurada.");
-        var registro = await fetch(SHEET_URL, {
+        var planilha = fetch(SHEET_URL, {
           method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=UTF-8" },
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(20000)
+          signal: AbortSignal.timeout(15000)
         });
-        if(!registro.ok || !(await registro.json()).ok){
-          throw new Error("A planilha não confirmou a inscrição.");
-        }
 
         if(WEBHOOK_URL){
-          await fetch(WEBHOOK_URL, {
+          fetch(WEBHOOK_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
-            signal: AbortSignal.timeout(5000)
+            keepalive: true
           }).catch(function(){
-            console.warn("Inscrição registrada na planilha. O CRM não respondeu.");
+            console.warn("O CRM não respondeu ao envio da inscrição.");
           });
         }
+
+        await planilha;
         window.location.href = "./obrigado/";
       } catch(err){
         erroEnvio.classList.add("show");
