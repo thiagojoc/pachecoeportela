@@ -1,0 +1,25 @@
+WORKSHOP PORTUGAL — ACESSO DIRETO AO GRUPO
+
+Publique o arquivo workshop.js e a pasta workshop/ deste pacote, preservando a estrutura original. A landing page permanece no caminho /workshop/.
+
+Alteracoes:
+- Formulario removido; os dois botoes principais abrem diretamente o grupo em uma nova aba.
+- Grupo preservado da pagina de confirmacao: https://chat.whatsapp.com/G4mIQWpZiBwGRTZVVZg2ZU
+- Pixel Meta existente preservado: 850346708002630.
+- Evento padrao Lead disparado pelo clique, com lead_type=whatsapp_group_click e eventID.
+- Um Lead por sessao do navegador para este workshop, evitando duplicar em cliques repetidos ou recarregamentos na mesma sessao. Nao identifica a pessoa entre navegadores/dispositivos.
+- Pagina /workshop/obrigado/ nao dispara mais Lead por carregamento. Seu botao de grupo usa a mesma regra de clique.
+- Link de contato do rodape nao e contabilizado como Lead do grupo.
+- DataLayer recebe whatsapp_group_click. Isso nao instala GA4 ou Google Tag Manager.
+- O codigo do formulario e os envios ao CRM/planilha foram retirados do workshop.js.
+
+Validacao local: seis testes automatizados de evento, duplicidade, links, falhas de rastreamento e ausencia de conversao por visita passaram.
+
+Depois de publicar, abra o recurso Testar eventos no Gerenciador de Eventos da Meta, acesse a landing page com bloqueadores desativados e clique no botao. Confirme o recebimento do evento Lead no Pixel correto. O teste local confirma o codigo; nao comprova recebimento pela Meta em producao.
+
+Limitacoes do novo fluxo:
+- Lead significa clique para abrir o convite do grupo, nao entrada confirmada no grupo.
+- Sem formulario, novos visitantes nao fornecem nome/telefone para a planilha e nao entram automaticamente na cadencia individual baseada no cadastro.
+- Bloqueadores, consentimento e restricoes do navegador podem impedir o envio do Pixel. O acesso ao grupo continua funcionando mesmo sem rastreamento.
+
+Este pacote foi editado e validado localmente. A publicacao no servidor nao foi realizada nesta entrega.
